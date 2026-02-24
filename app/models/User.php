@@ -10,8 +10,8 @@ class User
 
     public function __construct()
     {
-        $this->db = Database::connect();
-        $this->conn = Database::connect();
+    $this->db = Database::getConnection();
+    $this->conn = $this->db;
     }
 
     public function exists($email, $mobile)

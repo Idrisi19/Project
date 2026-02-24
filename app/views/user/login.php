@@ -1,4 +1,3 @@
-<?php require_once __DIR__ . '/../core/Csrf.php'; ?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -20,6 +19,9 @@
         <div class="form-group">
             <input type="password" name="password" placeholder="Password" required>
         </div>
+        <p style="text-align:center;margin-top:10px;">
+            <a href="/test/public/forgot-password">Forgot Password?</a>
+        </p>
 
         <button type="submit">Login</button>
 

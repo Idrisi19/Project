@@ -1,4 +1,5 @@
-$("#verifyForm").submit(function(e){
+$(document).ready(function(){
+    $("#verifyForm").submit(function(e){
     e.preventDefault();
 
     $.ajax({
@@ -21,4 +22,5 @@ $("#verifyForm").submit(function(e){
             }
         }
     });
+});
 });

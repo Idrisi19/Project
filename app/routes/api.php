@@ -1,36 +1,40 @@
 <?php
+//Web routes
+$router->get('/register', 'AuthController@showRegister');
+$router->post('/register', 'AuthController@register');
 
-require_once __DIR__ . '/../controllers/AuthController.php';
-require_once __DIR__ . '/../controllers/AdminController.php';
-require_once __DIR__ . '/../controllers/UserController.php';
+$router->get('/verify', 'AuthController@showVerify');
+$router->post('/verify', 'AuthController@verifyOtp');
 
-$auth = new AuthController();
+$router->get('/login', 'AuthController@showLogin');
+$router->post('/login', 'AuthController@login');
 
-$router->get('/register', [$auth, 'showRegister']);
-$router->post('/register', [$auth, 'register']);
+$router->get('/logout', 'AuthController@logout');
 
-$router->get('/verify', [$auth, 'showVerify']);
-$router->post('/verify', [$auth, 'verifyOtp']);
+//Forgot password
+$router->get('/forgot-password', 'AuthController@showForgotPassword');
+$router->post('/forgot-password', 'AuthController@sendResetOtp');
 
-$router->get('/login', [$auth, 'showLogin']);
-$router->post('/login', [$auth, 'login']);
+$router->get('/reset-password', 'AuthController@showResetPassword');
+$router->post('/reset-password', 'AuthController@resetPassword');
 
-$router->get('/logout', [$auth, 'logout']);
+//Admin Routes
+$router->get('/admin/dashboard', 'AdminController@dashboard');
+//User routes
+$router->get('/user/dashboard', 'UserController@dashboard');
 
-// Admin Dashboard
-$router->get('/admin/dashboard', function() {
-    $admin = new AdminController();
-    $admin->dashboard();
-});
+// Plans route
+$router->get('/admin/plans', 'AdminController@plans');
+$router->get('/admin/plans/add', 'AdminController@addPlan');
+$router->post('/admin/plans/add', 'AdminController@addPlan');
+$router->get('/admin/plans/view', 'AdminController@viewPlan');
+$router->get('/admin/plans/edit', 'AdminController@editPlan');
+$router->post('/admin/plans/edit', 'AdminController@editPlan');
+$router->get('/admin/plans/delete', 'AdminController@deletePlan');
 
-// User Dashboard
-$router->get('/user/dashboard', function() {
-    $user = new UserController();
-    $user->dashboard();
-});
-
-// Add other routes similarly
-// $router->get('/admin/users', function(){ ... });
-// $router->get('/admin/plans', function(){ ... });
-
+//user subscription route
+$router->get('/user/dashboard', 'UserController@dashboard');
+$router->get('/user/subscribe', 'UserController@subscribe');
+$router->get('/user/cancelSubscription', 'UserController@cancelSubscription');
+$router->get('/user/subscription/view', 'UserController@viewSubscription');
 ?>

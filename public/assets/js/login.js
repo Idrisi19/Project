@@ -1,4 +1,5 @@
-$("#loginForm").submit(function(e){
+$(document).ready(function(){
+    $("#loginForm").submit(function(e){
     e.preventDefault();
 
     $.ajax({
@@ -20,7 +21,7 @@ $("#loginForm").submit(function(e){
             else if(response === "USER_LOGIN"){
 
                 $(".message").removeClass("error").addClass("success");
-                $(".message").html("User Login Successful");
+                $(".message").html("Login Successful");
 
                 setTimeout(function(){
                     window.location.href = "/test/public/user/dashboard";
@@ -34,4 +35,5 @@ $("#loginForm").submit(function(e){
             }
         }
     });
+});
 });

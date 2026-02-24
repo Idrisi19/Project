@@ -1,4 +1,3 @@
-<?php require_once __DIR__ . '/../core/Csrf.php'; ?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -32,6 +31,10 @@
 
         <div class="message"></div>
     </form>
+    <p style="text-align:center;margin-top:10px;">
+        Already have an account?
+        <a href="/test/public/login">Login</a>
+    </p>
 </div>
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
