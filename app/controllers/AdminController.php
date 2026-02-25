@@ -58,7 +58,7 @@ class AdminController
                 'expiry_date' => $expiry_date
         ]);
 
-            header("Location: /test/public/admin/plans");
+            echo "success";
             exit();
         }
 
@@ -122,7 +122,7 @@ class AdminController
                 'expiry_date' => $expiry_date
             ]);
 
-            header("Location: /test/public/admin/plans");
+           echo "success";
             exit();
         }
 
@@ -131,22 +131,21 @@ class AdminController
 
     // Delete plan
     public function deletePlan()
-    {
-        if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
-            die("Access denied");
-        }
-
-        $id = $_GET['id'] ?? null;
-        if (!$id) {
-            die("Plan ID missing");
-        }
-
-        $planModel = new Plan();
-        $planModel->delete($id);
-
-        // Redirect back to plans list
-        header("Location: /test/public/admin/plans");
-        exit();
+{
+    if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+        exit("Access denied");
     }
+
+    $id = $_GET['id'] ?? null;
+    if (!$id) {
+        exit("Plan ID missing");
+    }
+
+    $planModel = new Plan();
+    $planModel->delete($id);
+
+    echo "success";
+    exit();
+}
 }
 ?>

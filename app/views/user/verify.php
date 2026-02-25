@@ -1,4 +1,3 @@
-<?php require_once __DIR__ . '/../core/Csrf.php'; ?>
 <!DOCTYPE html>
 <html>
 <head>

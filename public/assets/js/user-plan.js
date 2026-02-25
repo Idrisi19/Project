@@ -1,56 +1,56 @@
 $(document).ready(function() {
 
-    // SUBSCRIBE
-    $(document).on('click', '.btn-plan-subscribe', function() {
-        let planId = $(this).data('plan-id');
-        $.post('/test/public/user/subscribe', { id: planId }, function(response) {
-            if (response.trim() === "Subscribed") {
-                location.reload();
-            } else {
-                alert(response);
+    // Subscribe button click
+    $(".btn-subscribe").click(function() {
+        let planId = $(this).data("plan-id");
+
+        $.ajax({
+            url: "/test/public/user/subscribe",
+            type: "POST",
+            data: { plan_id: planId },
+            dataType: "json",
+            success: function(response) {
+                if (response.status === "created") {
+                    alert("Subscription created. OTP sent to your email.");
+                    // Replace button with Pay Now
+                    $(`.btn-subscribe[data-plan-id=${planId}]`)
+                        .removeClass("btn-subscribe")
+                        .addClass("btn-pay")
+                        .text("Pay Now")
+                        .attr("data-sub-id", response.sub_id);
+                } else if (response.status === "already") {
+                    alert("You already have an active subscription for this plan.");
+                } else {
+                    alert(response.msg);
+                }
+            },
+            error: function() {
+                alert("Failed to create subscription.");
             }
-        }).fail(function() {
-            alert("Something went wrong.");
         });
     });
 
-    // CANCEL SUBSCRIPTION
-    $(document).on('click', '.btn-subscription-cancel', function() {
-        let subId = $(this).data('sub-id');
-        if (!confirm("Are you sure you want to cancel this subscription?")) return;
+    // Pay Now button click → redirect to payment_form.php
+    $(document).on('click', '.btn-pay', function() {
+    let subId = $(this).data('sub-id');
 
-        $.post('/test/public/user/cancelSubscription', { sub_id: subId }, function(response) {
-            if (response.trim() === "Cancelled") {
-                location.reload();
+    $.ajax({
+        url: '/test/public/user/pay',
+        method: 'POST',
+        data: { sub_id: subId },
+        dataType: 'json',
+        success: function(response) {
+            if (response.status === 'otp_sent') {
+                // redirect to payment form page
+                window.location.href = '/test/public/user/payment-form?sub_id=' + subId;
             } else {
-                alert(response);
+                alert(response.msg || "OTP sending failed.");
             }
-        }).fail(function() {
-            alert("Something went wrong.");
-        });
-    });
-
-    // VIEW SUBSCRIPTION
-    $(document).on('click', '.btn-subscription-view', function() {
-        let subId = $(this).data('sub-id');
-        $.post('/test/public/user/getSubscriptionDetails', { sub_id: subId }, function(response) {
-            $('#modalData').html(response);
-            $('#subscriptionModal').fadeIn();
-        }).fail(function() {
-            alert("Unable to load subscription details.");
-        });
-    });
-
-    // CLOSE MODAL
-    $(document).on('click', '.close', function() {
-        $('#subscriptionModal').fadeOut();
-    });
-
-    // Close modal when clicking outside content
-    $(window).click(function(e) {
-        if ($(e.target).is('#subscriptionModal')) {
-            $('#subscriptionModal').fadeOut();
+        },
+        error: function() {
+            alert("Payment request failed.");
         }
     });
+});
 
 });

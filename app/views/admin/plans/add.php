@@ -9,7 +9,7 @@
 <body>
     <h2>Add New Subscription Plan</h2>
 
-<form method="POST">
+<form id="createPlanForm">
     <div>
         <label>Plan Name</label><br>
         <input type="text" name="name" value="" required>
@@ -44,5 +44,8 @@
         <button type="submit">Add Plan</button>
     </div>
 </form>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="/test/public/assets/js/admin.js"></script>
+
 </body>
 </html>

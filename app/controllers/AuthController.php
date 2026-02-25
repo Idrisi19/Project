@@ -68,14 +68,11 @@ class AuthController
 
     public function showVerify()
     {
-        session_start();
         require __DIR__ . '/../views/user/verify.php';
     }
 
     public function verifyOtp()
     {
-        session_start();
-
         if (!Csrf::verify($_POST['csrf'] ?? '')) {
             echo "Invalid CSRF Token";
             return;
@@ -155,9 +152,10 @@ public function login()
     // Set session
     $_SESSION['user_id'] = $user['id'];
     $_SESSION['user_name'] = $user['name'];
+    $_SESSION['user_email'] = $user['email'];
     $_SESSION['role'] = $user['role'];
 
-    // ✅ Return status for AJAX
+    // Return status for AJAX
     if ($user['role'] === 'admin') {
         echo "ADMIN_LOGIN";
     } else {

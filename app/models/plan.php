@@ -59,23 +59,22 @@ class Plan
     }
 
   public function getAllActivePlans()
-    {
-        $today = date("Y-m-d");
-        $stmt = $this->conn->prepare("SELECT * FROM plans ORDER BY price ASC");
-        $stmt->execute();
-        $result = $stmt->get_result();
-        $plans = [];
+{
+    $today = date("Y-m-d");
 
-        while ($row = $result->fetch_assoc()) {
-            // Automatically set status based on expiry_date
-            if ($row['expiry_date'] && $row['expiry_date'] < $today) {
-                $row['status'] = 'Inactive';
-            }
-            $plans[] = $row;
-        }
+    $stmt = $this->conn->prepare("
+        SELECT * FROM plans 
+        WHERE status = 'Active'
+        AND (expiry_date IS NULL OR expiry_date >= ?)
+        ORDER BY price ASC
+    ");
 
-        return $plans;
-    }
+    $stmt->bind_param("s", $today);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    return $result->fetch_all(MYSQLI_ASSOC);
+}
 
     // Get all plans (for admin dashboard)
     public function getAll()

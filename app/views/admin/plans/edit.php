@@ -9,7 +9,7 @@
 <body>
     <h2>Edit Subscription Plan</h2>
 
-<form method="POST">
+<form id="editPlanForm">
     <div>
         <label>Plan Name</label><br>
         <input type="text" name="name" value="<?= $plan['name'] ?>" required>
@@ -44,5 +44,8 @@
         <button type="submit">Update Plan</button>
     </div>
 </form>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="/test/public/assets/js/admin.js"></script>
+
 </body>
 </html>

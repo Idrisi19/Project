@@ -56,7 +56,7 @@
             <td>
                 <a href="/test/public/admin/plans/view?id=<?= $plan['id']; ?>" class="btn btn-view">View</a>
                 <a href="/test/public/admin/plans/edit?id=<?= $plan['id']; ?>" class="btn btn-edit">Edit</a>
-                <a href="/test/public/admin/plans/delete?id=<?= $plan['id']; ?>" class="btn btn-delete" onclick="return confirm('Are you sure you want to delete this plan?')">Delete</a>
+                <button class="btn btn-delete delete-btn" data-id="<?= $plan['id']; ?>"> Delete</button>          
             </td>
         </tr>
     <?php $number++; endforeach; ?>
@@ -66,6 +66,8 @@
         </tbody>
     </table>
 </div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="/test/public/assets/js/admin.js"></script>
 
 </body>
 </html>

@@ -1,0 +1,46 @@
+#dummyPaymentFormContainer{
+    max-width:400px;
+    margin:20px auto;
+    padding:20px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    background:#f9f9f9;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    font-family:Arial, sans-serif;
+}
+
+#dummyPaymentFormContainer h3{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+#dummyPaymentFormContainer input{
+    width:100%;
+    padding:8px;
+    margin-bottom:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    box-sizing:border-box;
+}
+
+#dummyPaymentFormContainer button{
+    width:100%;
+    padding:10px;
+    background:#28a745;
+    color:#fff;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+#dummyPaymentFormContainer button:hover{
+    background:#218838;
+}
+
+#dummyPaymentFormContainer .message.error{
+    color:red;
+}
+
+#dummyPaymentFormContainer .message.success{
+    color:green;
+}

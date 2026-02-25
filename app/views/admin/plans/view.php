@@ -16,9 +16,8 @@
     <p><strong>Created At:</strong> <?= htmlspecialchars($plan['created_at']) ?></p>
     <p><strong>Updated At:</strong> <?= htmlspecialchars($plan['updated_at']) ?></p>
     <p><strong>Expiry Date:</strong> <?= $plan['expiry_date'] ?? 'No expiry' ?></p>
-
-    <a href="/test/public/admin/plans" class="back-btn">Back</a>
-</div>
+<button type="button" class="back-btn" id="backButton">Back</button></div>
 
 </body>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </html>

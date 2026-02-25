@@ -16,6 +16,14 @@
     <a href="/test/public/user/subscribe?plan_id=<?= $sub['plan_id'] ?>" class="btn btn-subscribe">Subscribe</a>
 <?php endif; ?>
 
-<a href="/test/public/user/dashboard" class="btn btn-back">Back to Dashboard</a>
+<?php if($sub['status'] = 'Active'): ?>
+    <button type="button" id="payButton" data-plan-id="<?= $sub['plan_id'] ?>">Pay Now</button>
+<?php endif; ?>
+<button type="button" class="back-btn" id="backButton">Back</button></div>
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="/test/public/assets/js/user-plan.js"></script>
+
 </body>
 </html>
