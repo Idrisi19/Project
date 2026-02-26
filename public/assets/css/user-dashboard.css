@@ -1,3 +1,6 @@
+/* ============================= */
+/* Global Styles */
+/* ============================= */
 body {
     font-family: Arial, sans-serif;
     background: #f4f6f9;
@@ -5,38 +8,15 @@ body {
     padding: 0;
 }
 
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    padding: 15px 30px;
-    background: #0a0a0a;
-    color: #fff;
-}
-
-.navbar a {
-    color: #fff;
+/* Links reset */
+a {
     text-decoration: none;
+    color: inherit;
 }
 
-.container {
-    max-width: 1000px;
-    margin: 30px auto;
-    padding: 0 20px;
-}
-
-h2 {
-    text-align: center;
-    margin-bottom: 30px;
-}
-/* General body styles */
-body {
-    font-family: Arial, sans-serif;
-    background: #f4f6f9;
-    margin: 0;
-    padding: 0;
-}
-
+/* ============================= */
 /* Navbar */
+/* ============================= */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -49,7 +29,6 @@ body {
 
 .navbar a {
     color: #fff;
-    text-decoration: none;
     font-weight: bold;
 }
 
@@ -57,21 +36,24 @@ body {
     text-decoration: underline;
 }
 
-/* Container */
+/* ============================= */
+/* Container & Headings */
+/* ============================= */
 .container {
     max-width: 1000px;
     margin: 30px auto;
     padding: 0 20px;
 }
 
-/* Headings */
 h2 {
     text-align: center;
     margin-bottom: 30px;
     color: #333;
 }
 
-/* Plan Cards */
+/* ============================= */
+/* Dashboard / Plan Cards */
+/* ============================= */
 .plan-card {
     background: #fff;
     padding: 20px;
@@ -96,43 +78,54 @@ h2 {
     color: #555;
 }
 
+/* ============================= */
 /* Buttons */
-.btn {
+/* ============================= */
+.btn, button {
     display: inline-block;
-    padding: 8px 15px;
-    margin: 5px 5px 0 0;
-    border-radius: 4px;
-    text-decoration: none;
-    color: #0c0c0c;
+    padding: 10px 20px;
+    border-radius: 6px;
     font-weight: bold;
+    font-size: 14px;
     cursor: pointer;
-    transition: background 0.3s, transform 0.2s;
+    border: none;
+    transition: 0.3s;
+    text-align: center;
 }
 
-.btn:hover {
+.btn:hover, button:hover {
     transform: translateY(-2px);
 }
 
+/* Specific buttons */
 .btn-subscribe {
     background: #28a745;
+    color: #fff;
 }
-
 .btn-subscribe:hover {
     background: #218838;
 }
 
-.btn-view {
-    background: #007bff;
+.btn-pay, .btn-pay-now {
+    background: #218838;
+    color: #fff;
+}
+.btn-pay:hover, .btn-pay-now:hover {
+    background: #125f23;
 }
 
+.btn-view {
+    background: #007bff;
+    color: #fff;
+}
 .btn-view:hover {
     background: #0069d9;
 }
 
 .btn-cancel {
     background: #dc3545;
+    color: #fff;
 }
-
 .btn-cancel:hover {
     background: #c82333;
 }
@@ -142,31 +135,19 @@ h2 {
     cursor: not-allowed;
 }
 
-/* Subscription status */
+/* ============================= */
+/* Subscription Status */
 .status-active {
     color: green;
     font-weight: bold;
 }
-
 .status-expired {
     color: red;
     font-weight: bold;
 }
-
 .status-cancelled {
     color: orange;
     font-weight: bold;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .plan-card {
-        padding: 15px;
-    }
 
-    .navbar {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-    }
-}

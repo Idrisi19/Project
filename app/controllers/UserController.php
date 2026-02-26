@@ -8,113 +8,83 @@ class UserController
     // Dashboard
     public function dashboard()
     {
-        if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'user') {
-            header("Location: /test/public/login");
-            exit();
-        }
-
-        $planModel = new Plan();
-        $plans = $planModel->getAllActivePlans();
-
-        $subModel = new UserSubscription();
-        $userSubs = $subModel->getByUserId($_SESSION['user_id']);
-
-        require __DIR__ . '/../views/user/dashboard.php';
-    }
-
-    // Subscribe via AJAX
-    public function subscribe()
-    {
-        header('Content-Type: application/json');
-
-        if (!isset($_SESSION['user_id'])) {
-            echo json_encode(['status'=>'error','msg'=>'Access denied']);
-            exit();
-        }
-
-        $planId = $_POST['plan_id'] ?? null;
-        if (!$planId) {
-            echo json_encode(['status'=>'error','msg'=>'Plan ID missing']);
-            exit();
-        }
-
-        $planModel = new Plan();
-        $plan = $planModel->getById($planId);
-
-        if (!$plan || $plan['status'] !== 'Active') {
-            echo json_encode(['status'=>'error','msg'=>'Plan not available']);
-            exit();
-        }
-
-        $subModel = new UserSubscription();
-        $subId = $subModel->create([
-            'user_id' => $_SESSION['user_id'],
-            'plan_id' => $planId,
-            'start_date' => date("Y-m-d"),
-            'expiry_date' => ($plan['duration'] === 'Monthly') ? date("Y-m-d", strtotime("+1 month")) : date("Y-m-d", strtotime("+1 year"))
-        ]);
-
-        // Generate OTP and store in session for this subscription
-        $_SESSION['payment_otp_'.$subId] = rand(1000, 9999);
-
-        // Send OTP via SMTP
-        $mailer = new Mailer();
-        $mailer->send($_SESSION['user_email'], "Your Payment OTP", "Your OTP is: " . $_SESSION['payment_otp_'.$subId]);
-
-        echo json_encode(['status'=>'created','sub_id'=>$subId]);
+    if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'user') {
+        header("Location: /test/public/login");
         exit();
     }
+
+    $subModel = new UserSubscription();
+    $data = $subModel->getPlansWithSubscriptions($_SESSION['user_id']);
+
+    $plans = $data['plans'];
+    $subscriptions = $data['subscriptions'];
+
+    require __DIR__ . '/../views/user/dashboard.php';
+    }
+
+    // Subscribe
+   public function subscribe()
+{
+    if (!isset($_SESSION['user_id'])) {
+        header("Location: /test/public/login");
+        exit();
+    }
+
+    $planId = $_POST['plan_id'] ?? null;
+    if (!$planId) {
+        header("Location: /test/public/user/dashboard");
+        exit();
+    }
+
+    $planModel = new Plan();
+    $plan = $planModel->getById($planId);
+
+    if (!$plan || $plan['status'] !== 'Active') {
+        header("Location: /test/public/user/dashboard");
+        exit();
+    }
+
+    $subModel = new UserSubscription();
+    $subModel->create([
+        'user_id' => $_SESSION['user_id'],
+        'plan_id' => $planId,
+        'start_date' => date("Y-m-d"),
+        'expiry_date' => ($plan['duration'] === 'Monthly') 
+            ? date("Y-m-d", strtotime("+1 month")) 
+            : date("Y-m-d", strtotime("+1 year"))
+    ]);
+
+    header("Location: /test/public/user/dashboard");
+    exit();
+}
 
 
     // Show payment form
-    public function paymentForm()
-    {
-        if (!isset($_SESSION['user_id'])) exit("Access denied");
-
-        $subId = $_GET['sub_id'] ?? null;
-        if (!$subId) exit("Subscription missing");
-
-        require __DIR__ . '/../views/user/payment_form.php';
-    }
-
-    // Open payment form (AJAX)
-   // Send OTP via email
-        public function pay()
+   public function paymentForm()
 {
-    header('Content-Type: application/json');
+    if (!isset($_SESSION['user_id'])) exit("Access denied");
 
-    if (!isset($_SESSION['user_id'])) {
-        echo json_encode(['status'=>'error','msg'=>'Access denied']);
-        exit();
-    }
+    $subId = $_GET['sub_id'] ?? null;
+    if (!$subId) exit("Subscription missing");
 
-    $subId = $_POST['sub_id'] ?? null;
-    if (!$subId) {
-        echo json_encode(['status'=>'error','msg'=>'Subscription missing']);
-        exit();
-    }
+    $subModel = new UserSubscription();
+    $subscription = $subModel->getById($subId, $_SESSION['user_id']);
 
-    // Make sure email exists
-    if (!isset($_SESSION['user_email'])) {
-        echo json_encode(['status'=>'error','msg'=>'User email not found']);
-        exit();
-    }
+    if (!$subscription) exit("Invalid subscription");
+
+    $planId = $subscription['plan_id'];
 
     // Generate OTP
     $_SESSION['payment_otp_'.$subId] = rand(1000, 9999);
 
-    try {
-        $mailer = new Mailer();
-        $mailer->send($_SESSION['user_email'], "Your Payment OTP", "Your OTP is: " . $_SESSION['payment_otp_'.$subId]);
-    } catch (Exception $e) {
-        echo json_encode(['status'=>'error','msg'=>'OTP sending failed: ' . $e->getMessage()]);
-        exit();
-    }
+    // Send OTP (STATIC METHOD)
+    Mailer::sendOtp(
+        $_SESSION['user_email'],
+        $_SESSION['payment_otp_'.$subId]
+    );
 
-    echo json_encode(['status'=>'otp_sent']);
-    exit();
+    require __DIR__ . '/../views/user/payment_form.php';
 }
-
     // Handle form submission
     public function paySubmit()
     {
@@ -174,6 +144,33 @@ class UserController
         echo "success";
         exit();
     }
+
+    public function viewSubscription()
+{
+    if (!isset($_SESSION['user_id'])) {
+        header("Location: /test/public/login");
+        exit();
+    }
+
+    $subId = $_GET['sub_id'] ?? null;
+
+    if (!$subId) {
+        header("Location: /test/public/user/dashboard");
+        exit();
+    }
+
+    $subModel = new UserSubscription();
+
+    // Get subscription for logged-in user only
+    $sub = $subModel->getById($subId, $_SESSION['user_id']);
+
+    if (!$sub) {
+        header("Location: /test/public/user/dashboard");
+        exit();
+    }
+
+    require __DIR__ . '/../views/user/subscription_view.php';
+}
 
     // Logout
     public function logout()

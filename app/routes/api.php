@@ -37,7 +37,6 @@ $router->post('/user/cancel-subscription', 'UserController@cancelSubscription');
 $router->get('/user/subscription/view', 'UserController@viewSubscription');
 
 // Payment Routes 
-$router->post('/user/subscribe', 'UserController@subscribe');
 $router->post('/user/pay', 'UserController@pay');             // sends OTP
 $router->get('/user/payment-form', 'UserController@paymentForm'); // shows payment_form.php
 $router->post('/user/pay-submit', 'UserController@paySubmit');    // submits form
