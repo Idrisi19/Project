@@ -87,7 +87,7 @@ $(document).ready(function() {
 
             row.fadeOut(500, function(){
                 $(this).remove();
-                updateSerialNumbers();   // 🔥 Renumber after delete
+                updateSerialNumbers();   //Calling after deletion
             });
         },
 
@@ -98,7 +98,7 @@ $(document).ready(function() {
 });
 
 
-/* 🔥 Function to update serial numbers */
+/*Function to update serial numbers */
     function updateSerialNumbers(){
         $("table tbody tr").each(function(index){
             $(this).find("td:first").text(index + 1);

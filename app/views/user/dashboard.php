@@ -21,62 +21,67 @@
         <?php if (!empty($plans)): ?>
             
             <?php foreach ($plans as $plan): ?>
-                
-                <div class="plan-card">
-                    <h3><?= htmlspecialchars($plan['name']) ?></h3>
-                    <p><?= htmlspecialchars($plan['description']) ?></p>
-                    <p><strong>Price:</strong> ₹<?= number_format($plan['price'], 2) ?></p>
-                    <p><strong>Duration:</strong> <?= htmlspecialchars($plan['duration']) ?></p>
 
-                    <?php 
-                        $sub = $subscriptions[$plan['id']] ?? null;
-                    ?>
+    <div class="plan-card">
+        <h3><?= htmlspecialchars($plan['name']) ?></h3>
+        <p><?= htmlspecialchars($plan['description']) ?></p>
+        <p><strong>Price:</strong> ₹<?= number_format($plan['price'], 2) ?></p>
+        <p><strong>Duration:</strong> <?= htmlspecialchars($plan['duration']) ?></p>
 
-                    <!-- IF USER HAS NO SUBSCRIPTION -->
-                    <?php if (!$sub): ?>
+        <?php 
+            $sub = $subscriptions[$plan['id']] ?? null;
+        ?>
 
-                        <form method="POST" action="/test/public/user/subscribe" style="display:inline;">
-                            <input type="hidden" name="plan_id" value="<?= $plan['id'] ?>">
-                            <button type="submit" class="btn btn-subscribe">
-                                Subscribe
-                            </button>
-                        </form>
+        <!-- IF USER HAS NO SUBSCRIPTION -->
+        <?php if (!$sub): ?>
 
-                    <!-- IF SUBSCRIPTION IS PENDING -->
-                    <?php elseif ($sub['status'] === 'Pending'): ?>
+            <form method="POST" action="/test/public/user/subscribe" style="display:inline;">
+                <input type="hidden" name="plan_id" value="<?= $plan['id'] ?>">
+                <button type="submit" class="btn btn-subscribe">Subscribe</button>
+            </form>
 
-                        <button type="button" class="btn btn-pay" onclick="window.location.href='/test/public/user/payment-form?sub_id=<?= $sub['id'] ?>'">Pay Now</button>
+        <!-- IF SUBSCRIPTION IS PENDING -->
+        <?php elseif ($sub['status'] === 'Pending'): ?>
 
-                    <!-- IF SUBSCRIPTION IS DONE (ACTIVE) -->
-                    <?php elseif ($sub['status'] === 'Done'): ?>
+            <button type="button" class="btn btn-pay"
+                    onclick="window.location.href='/test/public/user/payment-form?sub_id=<?= $sub['id'] ?>'">
+                Pay Now
+            </button>
 
-                        <a href="/test/public/user/subscription/view?sub_id=<?= $sub['id'] ?>" 
-                           class="btn btn-view">
-                            View Subscription
-                        </a>
+        <!-- IF SUBSCRIPTION IS ACTIVE -->
+        <?php elseif ($sub['status'] === 'Done'): ?>
 
-                        <form method="POST" action="/test/public/user/cancel-subscription" style="display:inline;">
-                            <input type="hidden" name="sub_id" value="<?= $sub['id'] ?>">
-                            <button type="submit" class="btn btn-cancel">
-                                Cancel
-                            </button>
-                        </form>
+            <a href="/test/public/user/subscription/view?sub_id=<?= $sub['id'] ?>" 
+               class="btn btn-view">View Subscription</a>
 
-                    <!-- IF EXPIRED -->
-                    <?php elseif ($sub['status'] === 'Expired'): ?>
+            <form method="POST" action="/test/public/user/cancel-subscription" style="display:inline;">
+                <input type="hidden" name="sub_id" value="<?= $sub['id'] ?>">
+                <button type="submit" class="btn btn-cancel">Cancel</button>
+            </form>
 
-                        <span class="status-expired">Expired</span>
+        <!-- IF SUBSCRIPTION IS EXPIRED -->
+        <?php elseif ($sub['status'] === 'Expired'): ?>
 
-                    <!-- IF CANCELLED -->
-                    <?php elseif ($sub['status'] === 'Cancelled'): ?>
+            <span class="status-expired">Expired</span>
+            <form method="POST" action="/test/public/user/subscribe" style="display:inline; margin-left:10px;">
+                <input type="hidden" name="plan_id" value="<?= $plan['id'] ?>">
+                <button type="submit" class="btn btn-subscribe">Subscribe Again</button>
+            </form>
 
-                        <span class="status-cancelled">Cancelled</span>
+        <!-- IF SUBSCRIPTION IS CANCELLED -->
+        <?php elseif ($sub['status'] === 'Cancelled'): ?>
 
-                    <?php endif; ?>
+            <span class="status-cancelled">Cancelled</span>
+            <form method="POST" action="/test/public/user/subscribe" style="display:inline; margin-left:10px;">
+                <input type="hidden" name="plan_id" value="<?= $plan['id'] ?>">
+                <button type="submit" class="btn btn-subscribe">Subscribe Again</button>
+            </form>
 
-                </div>
+        <?php endif; ?>
 
-            <?php endforeach; ?>
+    </div>
+
+<?php endforeach; ?>
 
         <?php else: ?>
 

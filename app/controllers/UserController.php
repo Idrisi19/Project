@@ -23,7 +23,7 @@ class UserController
     }
 
     // Subscribe
-   public function subscribe()
+  public function subscribe()
 {
     if (!isset($_SESSION['user_id'])) {
         header("Location: /test/public/login");
@@ -45,7 +45,9 @@ class UserController
     }
 
     $subModel = new UserSubscription();
-    $subModel->create([
+    
+    // Create subscription and get the new ID
+    $subId = $subModel->create([
         'user_id' => $_SESSION['user_id'],
         'plan_id' => $planId,
         'start_date' => date("Y-m-d"),
@@ -54,7 +56,8 @@ class UserController
             : date("Y-m-d", strtotime("+1 year"))
     ]);
 
-    header("Location: /test/public/user/dashboard");
+    // Redirect directly to payment form for this subscription
+    header("Location: /test/public/user/payment-form?sub_id=" . $subId);
     exit();
 }
 

@@ -12,8 +12,6 @@ class AuthController
 
     public function register()
     {
-        //session_start();
-
         if (!Csrf::verify($_POST['csrf'] ?? '')) {
             echo "Invalid CSRF Token";
             return;
